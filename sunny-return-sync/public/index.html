@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sunny Return Sync — Quản lý đơn hoàn</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📦 Quản lý đơn hoàn</h1>
+    <div class="header-actions">
+      <button id="btnSync">🔄 Đồng bộ ngay</button>
+      <a href="/api/auth/start" class="btn-secondary">+ Kết nối shop mới</a>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="filters">
+    <input type="text" id="qSearch" placeholder="Tìm mã đơn / mã hoàn..." />
+    <select id="fStatus">
+      <option value="">-- Trạng thái --</option>
+      <option value="REQUESTED">Yêu cầu mới</option>
+      <option value="PROCESSING">Đang xử lý</option>
+      <option value="ACCEPTED">Đã chấp nhận</option>
+      <option value="COMPLETED">Hoàn tất</option>
+      <option value="CANCELLED">Đã hủy</option>
+    </select>
+    <select id="fProcessed">
+      <option value="">-- Đã tick? --</option>
+      <option value="0">Chưa xử lý</option>
+      <option value="1">Đã xử lý</option>
+    </select>
+    <button id="btnFilter">Lọc</button>
+  </section>
+
+  <table id="returnsTable">
+    <thead>
+      <tr>
+        <th>Xử lý</th>
+        <th>Mã đơn hoàn</th>
+        <th>Mã đơn hàng</th>
+        <th>Lý do</th>
+        <th>Trạng thái</th>
+        <th>Số tiền hoàn</th>
+        <th>Ngày tạo</th>
+        <th>Người xử lý</th>
+        <th>Ghi chú</th>
+      </tr>
+    </thead>
+    <tbody id="returnsBody"></tbody>
+  </table>
+
+  <div class="pagination" id="pagination"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
